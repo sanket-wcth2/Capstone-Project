@@ -1,35 +1,34 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
     <meta charset="UTF-8">
-    <title>AI Math Solver</title>
+    <title>AI Mathematics Solver</title>
     <link rel="stylesheet" href="style.css">
+
+    <!-- MathJax -->
     <script>
         window.MathJax = {
-            tex: {
-                inlineMath: [['\\(', '\\)']],
-                displayMath: [['\\[', '\\]']]
-            }
+            tex: { inlineMath: [['\\(', '\\)'], ['$', '$']] }
         };
     </script>
-
     <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-
 </head>
-
 <body>
 
-    <div class="container center">
-        <h1>📘 AI Math Solver</h1>
-        <p>Select your class</p>
+<div class="container">
+    <h1>AI Mathematics Solver</h1>
+    <p class="subtitle">CBSE • HSC • General Math</p>
 
-        <div class="class-buttons">
-            <a href="class11.html" class="class-btn">Class 11</a>
-            <a href="class12.html" class="class-btn">Class 12</a>
-        </div>
-    </div>
+    <textarea id="question" placeholder="Enter any math question..."></textarea>
 
+    <button onclick="solveMath()">Solve</button>
+    
+    <input type="file" id="imageInput" accept="image/*" class="file-input">
+    <button onclick="solveImage()">Solve from Image</button>
+
+    <div id="output" class="output"></div>
+</div>
+
+<script src="script.js"></script>
 </body>
-
 </html>

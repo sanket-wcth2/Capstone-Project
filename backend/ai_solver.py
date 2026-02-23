@@ -3,7 +3,6 @@ import requests
 from dotenv import load_dotenv
 from topic_detector import detect_topic
 from prompts import get_prompt
-from syllabus import is_supported_for_class
 
 load_dotenv()
 
@@ -12,11 +11,7 @@ OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
 MODEL = "mistralai/mistral-7b-instruct"
 
 
-def solve_math(question: str, student_class: int) -> str:
-    # ---------- CLASS-WISE SYLLABUS CHECK ----------
-    if not is_supported_for_class(question, student_class):
-        return f"This question is outside the Class {student_class} syllabus."
-
+def solve_math(question: str) -> str:
     if not OPENROUTER_API_KEY:
         return "Error: OpenRouter API key not found."
 
@@ -32,9 +27,7 @@ def solve_math(question: str, student_class: int) -> str:
 
     payload = {
         "model": MODEL,
-        "messages": [
-            {"role": "user", "content": prompt}
-        ],
+        "messages": [{"role": "user", "content": prompt}],
         "temperature": 0.2
     }
 

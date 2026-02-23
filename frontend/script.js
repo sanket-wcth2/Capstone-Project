@@ -1,4 +1,4 @@
-async function solveMath(studentClass) {
+async function solveMath() {
     const question = document.getElementById("question").value;
     const output = document.getElementById("output");
 
@@ -12,57 +12,82 @@ async function solveMath(studentClass) {
     try {
         const response = await fetch("http://127.0.0.1:5000/solve", {
             method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                question: question,
-                class: studentClass
-            })
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ question })
         });
 
         const data = await response.json();
-        let text = data.solution;
-
-        if (!text) {
-            throw new Error("Empty response");
-        }
-
-        // ---------- SPLIT STEPS & FINAL ANSWER ----------
-        let stepsText = text;
-        let finalLatex = "";
+        let text = data.solution || "No solution returned.";
 
         if (text.includes("FINAL_ANSWER_LATEX:")) {
             const parts = text.split("FINAL_ANSWER_LATEX:");
-            stepsText = parts[0].trim();
-            finalLatex = parts[1].trim();
+
+            output.innerHTML =
+                parts[0].replace(/\n/g, "<br>") +
+                "<br><br><strong>Final Answer:</strong><br>" +
+                "\\(" + parts[1].trim() + "\\)";
+        } else {
+            output.innerHTML = text.replace(/\n/g, "<br>");
         }
 
-        // ---------- BUILD COMBINED OUTPUT ----------
-        let html = `<div class="solution-card">`;
+        if (window.MathJax) MathJax.typesetPromise();
 
-        html += `<div class="solution-steps">${stepsText.replace(/\n/g, "<br>")}</div>`;
+    } catch (err) {
+        output.innerHTML = "<span class='error'>Server error. Try again.</span>";
+        console.error(err);
+    }
+}
 
-        if (finalLatex) {
-            html += `
-                <hr>
-                <div class="solution-final">
-                    <strong>Final Answer:</strong><br>
-                    \\(${finalLatex}\\)
-                </div>
-            `;
+async function solveImage() {
+    const imageInput = document.getElementById("imageInput");
+    const output = document.getElementById("output");
+
+    if (!imageInput.files.length) {
+        output.innerHTML = "<span class='error'>Please select an image.</span>";
+        return;
+    }
+
+    const formData = new FormData();
+    formData.append("image", imageInput.files[0]);
+
+    output.innerHTML = "Reading image and solving...";
+
+    try {
+        const response = await fetch("http://127.0.0.1:5000/solve-image", {
+            method: "POST",
+            body: formData
+        });
+
+        const data = await response.json();
+
+        if (data.error) {
+            output.innerHTML = `<span class="error">${data.error}</span>`;
+            return;
         }
 
-        html += `</div>`;
+        let html = `
+            <strong>Detected Question:</strong><br>
+            ${data.extracted_question}<br><br>
+        `;
+
+        let text = data.solution || "No solution returned.";
+
+        if (text.includes("FINAL_ANSWER_LATEX:")) {
+            const parts = text.split("FINAL_ANSWER_LATEX:");
+            html +=
+                parts[0].replace(/\n/g, "<br>") +
+                "<br><br><strong>Final Answer:</strong><br>" +
+                "\\(" + parts[1].trim() + "\\)";
+        } else {
+            html += text.replace(/\n/g, "<br>");
+        }
 
         output.innerHTML = html;
 
-        if (window.MathJax) {
-            MathJax.typesetPromise();
-        }
+        if (window.MathJax) MathJax.typesetPromise();
 
-    } catch (error) {
-        output.innerHTML = "<span class='error'>Unable to get solution.</span>";
-        console.error(error);
+    } catch (err) {
+        output.innerHTML = "<span class='error'>Image solving failed.</span>";
+        console.error(err);
     }
 }

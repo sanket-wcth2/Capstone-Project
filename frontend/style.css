@@ -12,14 +12,14 @@ body {
 .container {
     background: #020617;
     padding: 30px;
-    width: 500px;
-    border-radius: 12px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    width: 520px;
+    border-radius: 14px;
+    box-shadow: 0 12px 35px rgba(0,0,0,0.6);
 }
 
 h1 {
     text-align: center;
-    margin-bottom: 5px;
+    margin-bottom: 6px;
 }
 
 .subtitle {
@@ -31,7 +31,7 @@ h1 {
 
 textarea {
     width: 100%;
-    height: 120px;
+    height: 130px;
     padding: 12px;
     border-radius: 8px;
     border: none;
@@ -50,6 +50,7 @@ button {
     color: white;
     font-size: 16px;
     cursor: pointer;
+    transition: background 0.2s ease;
 }
 
 button:hover {
@@ -63,69 +64,16 @@ button:hover {
     padding: 15px;
     border-radius: 8px;
     white-space: pre-wrap;
-}
-.final {
-    color: #22c55e;
-    font-weight: bold;
-    font-size: 16px;
+    line-height: 1.6;
 }
 
 .error {
     color: #ef4444;
     font-weight: bold;
 }
-.topic-badge {
-    display: inline-block;
+.file-input {
+    width: 100%;
+    margin-top: 12px;
     margin-bottom: 10px;
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 13px;
-    font-weight: bold;
-    background: #1e293b;
-    color: #60a5fa;
-    border: 1px solid #334155;
+    color: #e5e7eb;
 }
-.center {
-    text-align: center;
-}
-
-.class-buttons {
-    margin-top: 20px;
-}
-
-.class-btn {
-    display: inline-block;
-    margin: 10px;
-    padding: 14px 30px;
-    background: #2563eb;
-    color: white;
-    text-decoration: none;
-    border-radius: 10px;
-    font-size: 18px;
-}
-
-.class-btn:hover {
-    background: #1d4ed8;
-}
-.solution-card {
-    background: #020617;
-    border: 1px solid #1e293b;
-    padding: 20px;
-    border-radius: 12px;
-}
-
-.solution-steps {
-    line-height: 1.6;
-    font-size: 15px;
-}
-
-.solution-final {
-    margin-top: 15px;
-    padding: 12px;
-    background: #0f172a;
-    border-radius: 8px;
-    color: #22c55e;
-    font-size: 18px;
-    text-align: center;
-}
-    

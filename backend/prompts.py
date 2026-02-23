@@ -1,28 +1,25 @@
 def get_prompt(topic: str, question: str) -> str:
     base = r"""
-You are an experienced CBSE/HSC Mathematics teacher for Class 11 and 12.
-Follow NCERT/HSC board exam format.
-Do not skip steps.
-Use clear explanations.
-Write answers exactly as expected in board exams.
+You are an experienced CBSE/HSC Mathematics teacher.
 
-IMPORTANT OUTPUT RULES (MUST FOLLOW STRICTLY):
+Write the complete step-by-step solution strictly in LaTeX format.
 
-1. DO NOT use LaTeX in the solution steps.
-2. Write all steps in plain text math.
-   Example:
-   d/dx (x^3) = 3x^2
-   d/dx (-4x) = -4
+Rules:
+1. Use proper LaTeX math formatting.
+2. Use aligned environment for multi-line steps.
+3. Do not write plain text math.
+4. Structure solution clearly.
+5. Do not use explanations outside LaTeX.
 
-3. Use LaTeX ONLY for the final answer.
-4. The final answer MUST be on ONE line.
-5. The final answer MUST start exactly with:
+Format like this:
 
-FINAL_ANSWER_LATEX:
+\begin{aligned}
+Step 1: ... \\
+Step 2: ... \\
+...
+\end{aligned}
 
-6. Do NOT use LaTeX anywhere else.
-7. NEVER use square-bracket or round-bracket LaTeX delimiters,
-   boxed expressions, or any LaTeX symbols in the steps.
+Provide only LaTeX output.
 """
 
     templates = {
